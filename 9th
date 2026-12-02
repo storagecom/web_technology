@@ -1,0 +1,234 @@
+9th a
+<html>
+<head>
+<title>Grade Calculation</title>
+
+<script>
+function calculateGrade()
+{
+    var m1 = Number(document.getElementById("m1").value);
+    var m2 = Number(document.getElementById("m2").value);
+    var m3 = Number(document.getElementById("m3").value);
+    var m4 = Number(document.getElementById("m4").value);
+    var m5 = Number(document.getElementById("m5").value);
+
+    var total = m1 + m2 + m3 + m4 + m5;
+    var avg = total / 5;
+    var grade;
+
+    if(avg >= 90)
+        grade = "A+";
+    else if(avg >= 80)
+        grade = "A";
+    else if(avg >= 70)
+        grade = "B";
+    else if(avg >= 60)
+        grade = "C";
+    else if(avg >= 50)
+        grade = "D";
+    else
+        grade = "Fail";
+
+    document.getElementById("result").innerHTML =
+    "Total: " + total + "<br>Average: " + avg +
+    "<br>Grade: " + grade;
+}
+</script>
+</head>
+
+<body>
+<h2>Student Grade Calculation</h2>
+
+Subject 1: <input type="number" id="m1"><br><br>
+Subject 2: <input type="number" id="m2"><br><br>
+Subject 3: <input type="number" id="m3"><br><br>
+Subject 4: <input type="number" id="m4"><br><br>
+Subject 5: <input type="number" id="m5"><br><br>
+
+<button onclick="calculateGrade()">Calculate</button>
+
+<p id="result"></p>
+</body>
+</html>
+
+
+
+
+
+
+
+
+9th b
+
+
+
+<html>
+<head>
+<title>Sum of Multiples</title>
+
+<script>
+function calculateSum()
+{
+    var sum = 0;
+
+    for(var i = 1; i < 1000; i++)
+    {
+        if(i % 3 == 0 || i % 5 == 0)
+        {
+            sum = sum + i;
+        }
+    }
+
+    document.getElementById("result").innerHTML =
+    "Sum = " + sum;
+}
+</script>
+</head>
+
+<body>
+<h2>Sum of Multiples of 3 and 5</h2>
+
+<button onclick="calculateSum()">Calculate Sum</button>
+
+<p id="result"></p>
+</body>
+</html>
+
+
+
+
+
+
+
+
+9th c
+
+
+
+<html>
+<head>
+<title>Scientific Calculator</title>
+
+<script>
+
+function appendValue(value)
+{
+    document.getElementById("display").value += value;
+}
+
+function clearDisplay()
+{
+    document.getElementById("display").value = "";
+}
+
+function calculate()
+{
+    var exp = document.getElementById("display").value;
+
+    exp = exp.replace(/×/g, "*");
+    exp = exp.replace(/÷/g, "/");
+    exp = exp.replace(/π/g, "Math.PI");
+
+    try
+    {
+        document.getElementById("display").value = eval(exp);
+    }
+    catch
+    {
+        document.getElementById("display").value = "Error";
+    }
+}
+
+function squareRoot()
+{
+    var n = Number(document.getElementById("display").value);
+    document.getElementById("display").value = Math.sqrt(n);
+}
+
+function square()
+{
+    var n = Number(document.getElementById("display").value);
+    document.getElementById("display").value = n * n;
+}
+
+function sine()
+{
+    var n = Number(document.getElementById("display").value);
+    document.getElementById("display").value = Math.sin(n * Math.PI / 180);
+}
+
+function cosine()
+{
+    var n = Number(document.getElementById("display").value);
+    document.getElementById("display").value = Math.cos(n * Math.PI / 180);
+}
+
+function tangent()
+{
+    var n = Number(document.getElementById("display").value);
+    document.getElementById("display").value = Math.tan(n * Math.PI / 180);
+}
+
+function logarithm()
+{
+    var n = Number(document.getElementById("display").value);
+    document.getElementById("display").value = Math.log10(n);
+}
+
+</script>
+</head>
+
+<body>
+
+<h2>Scientific Calculator</h2>
+
+<input type="text" id="display" readonly>
+
+<br><br>
+
+<button onclick="clearDisplay()">C</button>
+<button onclick="appendValue('(')">(</button>
+<button onclick="appendValue(')')">)</button>
+<button onclick="appendValue('π')">π</button>
+
+<br><br>
+
+<button onclick="appendValue('7')">7</button>
+<button onclick="appendValue('8')">8</button>
+<button onclick="appendValue('9')">9</button>
+<button onclick="appendValue('÷')">÷</button>
+
+<br><br>
+
+<button onclick="appendValue('4')">4</button>
+<button onclick="appendValue('5')">5</button>
+<button onclick="appendValue('6')">6</button>
+<button onclick="appendValue('×')">×</button>
+
+<br><br>
+
+<button onclick="appendValue('1')">1</button>
+<button onclick="appendValue('2')">2</button>
+<button onclick="appendValue('3')">3</button>
+<button onclick="appendValue('-')">-</button>
+
+<br><br>
+
+<button onclick="appendValue('0')">0</button>
+<button onclick="appendValue('.')">.</button>
+<button onclick="appendValue('+')">+</button>
+<button onclick="calculate()">=</button>
+
+<br><br>
+
+<button onclick="squareRoot()">√</button>
+<button onclick="square()">x²</button>
+<button onclick="sine()">sin</button>
+<button onclick="cosine()">cos</button>
+<button onclick="tangent()">tan</button>
+<button onclick="logarithm()">log</button>
+
+</body>
+</html>
+
+
